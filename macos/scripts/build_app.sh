@@ -1,12 +1,13 @@
 #!/bin/bash
 # Builds a release binary and packages it as dist/EmojiPicker.app (ad-hoc signed).
+# UNIVERSAL=1 builds one binary for both Apple Silicon and Intel Macs (needs Xcode, not just the toolchain).
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
 APP_NAME="EmojiPicker"
 BUNDLE_ID="com.emojipicker.app"
-VERSION="1.0"
+VERSION="${VERSION:-1.0}"
 RESOURCE_BUNDLE="EmojiPicker_EmojiPickerCore.bundle"
 
 APP="dist/${APP_NAME}.app"
@@ -15,9 +16,14 @@ CONTENTS="${APP}/Contents"
 echo "==> Cleaning ${APP}"
 rm -rf "${APP}"
 
+ARCH_FLAGS=()
+if [[ "${UNIVERSAL:-0}" == "1" ]]; then
+    ARCH_FLAGS=(--arch arm64 --arch x86_64)
+fi
+
 echo "==> Building release binary"
-swift build -c release
-BIN_DIR="$(swift build -c release --show-bin-path)"
+swift build -c release ${ARCH_FLAGS[@]+"${ARCH_FLAGS[@]}"}
+BIN_DIR="$(swift build -c release ${ARCH_FLAGS[@]+"${ARCH_FLAGS[@]}"} --show-bin-path)"
 
 if [[ ! -x "${BIN_DIR}/${APP_NAME}" ]]; then
     echo "error: release binary not found at ${BIN_DIR}/${APP_NAME}" >&2

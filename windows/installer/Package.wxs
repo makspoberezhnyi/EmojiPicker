@@ -1,0 +1,57 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <!--
+    Per-user install: no admin prompt. Files go to %LOCALAPPDATA%\Programs\EmojiPicker, with a Start menu shortcut.
+    EmojiPicker starts with Windows (the same HKCU Run value its "Start with Windows" switch uses) and launches
+    when the install finishes. Uninstalling removes all three.
+  -->
+  <Package Name="EmojiPicker"
+           Manufacturer="EmojiPicker"
+           Version="$(Version)"
+           UpgradeCode="a4667b8a-936b-4c54-8a72-78c2d8ccd82a"
+           Scope="perUser"
+           Compressed="yes">
+    <SummaryInformation Description="EmojiPicker: emoji suggestions as you type" />
+    <MajorUpgrade DowngradeErrorMessage="A newer version of EmojiPicker is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Icon Id="AppIcon" SourceFile="$(IconFile)" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="ProgramsFolder" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="EmojiPicker" />
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+
+    <ComponentGroup Id="AppFiles" Directory="INSTALLFOLDER">
+      <Component Id="MainExe" Guid="5b0f3c55-0d3e-4c55-9a7d-2f1a3c9e7b11">
+        <File Id="EmojiPickerExe" Source="$(PublishDir)EmojiPicker.exe" />
+        <RegistryValue Root="HKCU" Key="Software\EmojiPicker" Name="InstallDir" Type="string" Value="[INSTALLFOLDER]" KeyPath="yes" />
+        <RemoveFolder Id="RemoveInstallFolder" On="uninstall" />
+        <RemoveFolder Id="RemoveProgramsFolder" Directory="ProgramsFolder" On="uninstall" />
+      </Component>
+      <Component Id="StartMenuShortcut" Guid="9c1e2d44-7a6b-4f0e-8d3c-1b2a4e6f8a22">
+        <Shortcut Id="AppShortcut" Directory="ProgramMenuFolder" Name="EmojiPicker"
+                  Description="Emoji suggestions as you type"
+                  Target="[INSTALLFOLDER]EmojiPicker.exe" WorkingDirectory="INSTALLFOLDER" Icon="AppIcon" />
+        <RegistryValue Root="HKCU" Key="Software\EmojiPicker" Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+      <Component Id="StartWithWindows" Guid="3e7d9a10-6c2b-4b8f-9e51-7d4c2a1f0b33">
+        <RegistryValue Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Run" Name="EmojiPicker"
+                       Type="string" Value="&quot;[INSTALLFOLDER]EmojiPicker.exe&quot;" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+
+    <Feature Id="Main">
+      <ComponentGroupRef Id="AppFiles" />
+    </Feature>
+
+    <!-- Start the app once installed (not on uninstall or repair). -->
+    <CustomAction Id="LaunchApp" FileRef="EmojiPickerExe" ExeCommand="--open" Execute="immediate" Return="asyncNoWait" Impersonate="yes" />
+    <InstallExecuteSequence>
+      <Custom Action="LaunchApp" After="InstallFinalize" Condition="NOT Installed AND NOT REMOVE" />
+    </InstallExecuteSequence>
+  </Package>
+</Wix>

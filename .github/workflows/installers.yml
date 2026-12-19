@@ -1,0 +1,75 @@
+# Builds both installers: EmojiPicker-<version>.dmg (macOS) and EmojiPicker-<version>-x64.msi (Windows).
+# Push a tag like v1.0.0 to also publish them as a GitHub Release; or run it by hand from the Actions tab.
+name: Installers
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  macos:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Version
+        shell: bash
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          [[ "$GITHUB_REF_TYPE" == "tag" ]] || v="1.0.0"
+          echo "VERSION=$v" >> "$GITHUB_ENV"
+      - name: Test
+        working-directory: macos
+        run: swift test
+      - name: Build DMG
+        run: macos/scripts/make_dmg.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-dmg
+          path: macos/dist/*.dmg
+          if-no-files-found: error
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Version
+        shell: bash
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          [[ "$GITHUB_REF_TYPE" == "tag" ]] || v="1.0.0"
+          echo "VERSION=$v" >> "$GITHUB_ENV"
+      - name: Test
+        run: dotnet test windows/tests/EmojiPicker.Core.Tests -c Release
+      - name: Build MSI
+        shell: pwsh
+        run: ./windows/scripts/build_installer.ps1 -Version $env:VERSION
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-msi
+          path: windows/dist/*.msi
+          if-no-files-found: error
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: [macos, windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" artifacts/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "EmojiPicker ${GITHUB_REF_NAME#v}" \
+            --notes "Installers for macOS (.dmg) and Windows (.msi). See the README for first-launch steps on each platform."

@@ -1,0 +1,12 @@
+<Project Sdk="WixToolset.Sdk/5.0.2">
+  <!-- Builds EmojiPicker-<version>-x64.msi from the self-contained publish output. Use scripts/build_installer.ps1. -->
+  <PropertyGroup>
+    <OutputName>EmojiPicker-$(Version)-x64</OutputName>
+    <Platform>x64</Platform>
+    <InstallerPlatform>x64</InstallerPlatform>
+    <PublishDir Condition="'$(PublishDir)' == ''">$(MSBuildThisFileDirectory)..\dist\publish\</PublishDir>
+    <DefineConstants>Version=$(Version);PublishDir=$(PublishDir);IconFile=$(MSBuildThisFileDirectory)..\src\EmojiPicker\EmojiPicker.ico</DefineConstants>
+    <!-- Per-user install into %LOCALAPPDATA%\Programs: the ICEs below assume per-machine layouts. -->
+    <SuppressIces>ICE38;ICE64;ICE91</SuppressIces>
+  </PropertyGroup>
+</Project>
