@@ -25,7 +25,14 @@ final class FullCatalogTests: XCTestCase {
     func testBundledCatalogIsTheFullRGISet() {
         let renderable = Self.loaded.renderable
         XCTAssertGreaterThanOrEqual(renderable.count, 1_700)
-        XCTAssertEqual(renderable.count, Self.loaded.all.count, "every official emoji must pass the renderable filter")
+        // The Unicode data comes from the OS: older macOS releases don't know the newest emoji yet (and can't draw
+        // them either), so a handful being filtered out there is correct. Current macOS must keep every one.
+        let missing = Self.loaded.all.count - renderable.count
+        if #available(macOS 26, *) {
+            XCTAssertEqual(missing, 0, "every official emoji must pass the renderable filter")
+        } else {
+            XCTAssertLessThanOrEqual(missing, 30, "only the newest emoji may be unknown to an older macOS")
+        }
         XCTAssertEqual(Set(renderable.map(\.emoji)).count, renderable.count, "no duplicates")
 
         let toneCapable = renderable.filter { !$0.skinTones.isEmpty }
