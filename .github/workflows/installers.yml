@@ -12,8 +12,6 @@ permissions:
 
 jobs:
   macos:
-    # Paused: the macOS build fails on the runner and is being looked into. Releases ship the .msi only until then.
-    if: false
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
@@ -60,7 +58,7 @@ jobs:
 
   release:
     if: github.ref_type == 'tag'
-    needs: [windows]
+    needs: [macos, windows]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
@@ -74,4 +72,4 @@ jobs:
           gh release create "$GITHUB_REF_NAME" artifacts/* \
             --repo "$GITHUB_REPOSITORY" \
             --title "EmojiPicker ${GITHUB_REF_NAME#v}" \
-            --notes "Windows installer (.msi). See windows/README.md for first-launch steps. The macOS .dmg will follow in a later release."
+            --notes "macOS installer (.dmg, universal) and Windows installer (.msi). Neither is signed with a paid developer certificate; see macos/README.md and windows/README.md for the first-launch steps."
