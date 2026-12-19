@@ -5,7 +5,7 @@ It is a tray app written in C# / .NET 8 and WPF. It needs Windows 10 (version 18
 
 ## Install
 
-1. Run `EmojiPicker-<version>-x64.msi`. The installer isn't code-signed, so Windows SmartScreen may say "Windows protected your PC". Click **More info**, then **Run anyway**.
+1. [Download `EmojiPicker-x64.msi`](https://github.com/makspoberezhnyi/EmojiPicker/releases/latest/download/EmojiPicker-x64.msi) and run it. The installer isn't code-signed, so Windows SmartScreen may say "Windows protected your PC". Click **More info**, then **Run anyway**.
 2. The install needs no admin rights and finishes on its own. EmojiPicker opens, adds itself to the Start menu, and starts with Windows. You can turn startup off in its settings.
 
 To remove it, use Settings → Apps → Installed apps → EmojiPicker → Uninstall.

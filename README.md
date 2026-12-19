@@ -19,7 +19,11 @@ See each folder's README for how to build, run and use that version.
 
 ## Download
 
-Installers for both platforms are on the [Releases](../../releases) page: `EmojiPicker-<version>.dmg` for macOS and `EmojiPicker-<version>-x64.msi` for Windows. They aren't signed with a paid developer certificate, so each OS warns you the first time; see [macOS install](macos/README.md#install) and [Windows install](windows/README.md#install).
+**[⬇ Download for macOS](https://github.com/makspoberezhnyi/EmojiPicker/releases/latest/download/EmojiPicker.dmg)** (`.dmg`, Apple Silicon and Intel)
+&nbsp;·&nbsp;
+**[⬇ Download for Windows](https://github.com/makspoberezhnyi/EmojiPicker/releases/latest/download/EmojiPicker-x64.msi)** (`.msi`, 64-bit)
+
+These links always fetch the latest version; older ones are on the [Releases](../../releases) page. The installers aren't signed with a paid developer certificate, so each OS warns you the first time; see [macOS install](macos/README.md#install) and [Windows install](windows/README.md#install).
 
 To make a new release, push a tag such as `v1.1.0`. The [Installers workflow](.github/workflows/installers.yml) builds both installers and attaches them to a release.
 
