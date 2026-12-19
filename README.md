@@ -23,5 +23,3 @@ The installers aren't signed with a paid developer certificate, so your system w
 ## Development
 
 The macOS app is in [`macos/`](macos/README.md) (Swift) and the Windows app is in [`windows/`](windows/README.md) (C#). Both use the same emoji catalog and matching rules. To publish a release with both installers, push a tag such as `v1.1.0`.
-
-Created in [T3 Code](https://t3.codes).
