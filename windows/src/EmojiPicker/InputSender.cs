@@ -56,7 +56,7 @@ public static class InputSender
             inputs.Add(Key(vk, up: false));
             inputs.Add(Key(vk, up: true));
         }
-        foreach (var modifier in modifiers.Reverse()) inputs.Add(Key(modifier, up: true));
+        for (var i = modifiers.Length - 1; i >= 0; i--) inputs.Add(Key(modifiers[i], up: true));
         Send(inputs);
     }
 
