@@ -4,7 +4,7 @@ The macOS version of EmojiPicker is a menu bar app written in Swift 6 with Swift
 
 ## Install
 
-1. Open `EmojiPicker-<version>.dmg` and drag **EmojiPicker** onto **Applications**.
+1. [Download `EmojiPicker.dmg`](https://github.com/makspoberezhnyi/EmojiPicker/releases/latest/download/EmojiPicker.dmg), open it and drag **EmojiPicker** onto **Applications**.
 2. Open EmojiPicker from Applications. The app isn't notarized by Apple, so macOS blocks the first launch. Go to System Settings → Privacy & Security, scroll down, and click **Open Anyway** next to the EmojiPicker message.
    If macOS says the app "is damaged", run `xattr -dr com.apple.quarantine /Applications/EmojiPicker.app` in Terminal, then open it again.
 3. Grant Accessibility access when asked (see below).

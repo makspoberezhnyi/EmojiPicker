@@ -1,4 +1,6 @@
 # Builds both installers: EmojiPicker-<version>.dmg (macOS) and EmojiPicker-<version>-x64.msi (Windows).
+# Releases attach them as EmojiPicker.dmg and EmojiPicker-x64.msi, so the README's
+# releases/latest/download/<name> links always fetch the newest version.
 # Push a tag like v1.0.0 to also publish them as a GitHub Release; or run it by hand from the Actions tab.
 name: Installers
 
@@ -65,11 +67,16 @@ jobs:
         with:
           path: artifacts
           merge-multiple: true
+      - name: Give the installers stable names
+        run: |
+          mv artifacts/EmojiPicker-*.dmg artifacts/EmojiPicker.dmg
+          mv artifacts/EmojiPicker-*-x64.msi artifacts/EmojiPicker-x64.msi
+          ls -l artifacts
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" artifacts/* \
+          gh release create "$GITHUB_REF_NAME" artifacts/EmojiPicker.dmg artifacts/EmojiPicker-x64.msi \
             --repo "$GITHUB_REPOSITORY" \
             --title "EmojiPicker ${GITHUB_REF_NAME#v}" \
             --notes "macOS installer (.dmg, universal) and Windows installer (.msi). Neither is signed with a paid developer certificate; see macos/README.md and windows/README.md for the first-launch steps."
