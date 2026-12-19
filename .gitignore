@@ -2,4 +2,4 @@
 dist/
 .swiftpm/
 .DS_Store
-scripts/.cache/
+macos/scripts/.cache/

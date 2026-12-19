@@ -1,11 +1,11 @@
 # EmojiPicker for Windows
 
-The Windows port of EmojiPicker: live emoji suggestions while you type in any app, plus a Ctrl+Shift+E search bar.
-It is a tray app written in C# / .NET 8 and WPF. It uses the same emoji catalog (`Sources/EmojiPickerCore/Resources/emojis.json`) and the same matching rules as the macOS app.
+The Windows version of EmojiPicker shows live emoji suggestions while you type in any app, plus a Ctrl+Shift+E search bar.
+It is a tray app written in C# / .NET 8 and WPF. It needs Windows 10 (version 1809) or later. It uses the same emoji catalog (`macos/Sources/EmojiPickerCore/Resources/emojis.json`) and the same matching rules as the [macOS version](../macos/README.md).
 
 ## Use
 
-- **Type a word** in any text field. When it matches an emoji, a small bar appears under the cursor. Press **1–9** or click to pick one. **Enter** picks the first suggestion, and **Esc** hides the bar.
+- **Type a word** in any text field. When it matches an emoji, a small bar appears under the cursor. Press **1–9** or click to pick one. Press **Esc** to hide the bar, or just keep typing.
 - **Ctrl+Shift+E** opens the full search for the word at the cursor, or for an empty search if there is no word. In this bar:
   - Type to search.
   - **Enter** replaces the word and **Tab** adds the emoji after it. Swap these in settings.
@@ -32,7 +32,7 @@ dotnet publish src/EmojiPicker -c Release -r win-x64 --self-contained -p:Publish
 
 | Path | What |
 | --- | --- |
-| `src/EmojiPicker.Core` | Platform-free port of `Sources/EmojiPickerCore`: catalog, matcher, word extraction, typing buffer, usage store |
+| `src/EmojiPicker.Core` | Platform-free C# port of `macos/Sources/EmojiPickerCore`: catalog, matcher, word extraction, typing buffer, usage store |
 | `tests/EmojiPicker.Core.Tests` | xUnit port of the Swift tests |
 | `src/EmojiPicker` | The tray app: keyboard/mouse hooks, UI Automation caret reading, input injection, suggestion bar, settings |
 | `scripts/` | `gen_emoji_property.py` regenerates `EmojiProperty.g.cs` from Unicode `emoji-data.txt`; `make_icon.py` builds `EmojiPicker.ico` |
