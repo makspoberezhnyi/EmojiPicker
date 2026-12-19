@@ -2,12 +2,12 @@
 
 # EmojiPicker
 
-Emoji suggestions as you type, in any app. Type a word like "pizza" or "fire", and a small bar with matching emoji appears under your cursor. Press 1–9 or click one to swap the word for that emoji.
+Emoji suggestions as you type, in any app. Type a word like "pizza" or "fire", and a small bar with matching emoji appears under your cursor. Press 1-9 or click one to swap the word for that emoji.
 
 ## Download
 
 **[⬇ Download for macOS](https://github.com/makspoberezhnyi/EmojiPicker/releases/latest/download/EmojiPicker.dmg)** (macOS 14 or later, Apple Silicon and Intel)
-&nbsp;·&nbsp;
+
 **[⬇ Download for Windows](https://github.com/makspoberezhnyi/EmojiPicker/releases/latest/download/EmojiPicker-x64.msi)** (Windows 10 1809 or later, 64-bit)
 
 The installers aren't signed with a paid developer certificate, so your system warns you the first time you open the app. Follow the steps for [macOS](macos/README.md#install) or [Windows](windows/README.md#install). Older versions are on the [Releases](../../releases) page.
