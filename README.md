@@ -3,3 +3,5 @@
 # EmojiPicker
 
 Created in [T3 Code](https://t3.codes).
+
+The Windows version lives in [`windows/`](windows/README.md).

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Platform-neutral port of Sources/EmojiPickerCore (the macOS app's matching and typing logic). -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>EmojiPicker.Core</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- One catalog for both apps: regenerate it with scripts/generate_emojis.py. -->
+    <EmbeddedResource Include="..\..\..\Sources\EmojiPickerCore\Resources\emojis.json" LogicalName="EmojiPicker.Core.emojis.json" Link="Resources\emojis.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="EmojiPicker.Core.Tests" />
+  </ItemGroup>
+</Project>
